@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Do You Love Me? 💕 - Click NO, YES Expands!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(5deg); }
+        }
+        @keyframes gentlePop {
+            0% { transform: scale(0.9); opacity: 0; }
+            80% { transform: scale(1.02); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        @keyframes rippleHeart {
+            0% { transform: scale(0.2) translateY(0); opacity: 1; }
+            100% { transform: scale(2.2) translateY(-70px); opacity: 0; }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.6); }
+            70% { box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        .floating-heart {
+            position: absolute;
+            animation: float 5s ease-in-out infinite;
+            font-size: 1.6rem;
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            opacity: 0.6;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+        /* Growing YES button styles */
+        #yes-btn {
+            transition: all 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+            transform-origin: center center;
+            display: inline-block;
+            will-change: transform;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.2);
+        }
+        /* Shake effect for NO button when clicked */
+        @keyframes shakeNo {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px) rotate(-1deg); }
+            75% { transform: translateX(6px) rotate(1deg); }
+        }
+        .shake-no-btn {
+            animation: shakeNo 0.2s ease-in-out 0s 2;
+        }
+        /* Heart particle explosion */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.6rem;
+            animation: rippleHeart 0.9s forwards;
+            z-index: 1000;
+        }
+        .bg-love-gradient {
+            background: radial-gradient(circle at 20% 30%, #ffeef4, #ffd0df);
+        }
+        .glow-effect {
+            animation: pulseGlow 0.6s ease-out;
+        }
+        /* Maxed out YES button gets special shine */
+        .yes-max-glow {
+            filter: drop-shadow(0 0 15px #ec489a) brightness(1.05);
+        }
+    </style>
+</head>
+<body class="bg-love-gradient min-h-screen flex items-center justify-center overflow-x-hidden font-sans relative">
+
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+    
+    <!-- Main Love Card -->
+    <div id="main-card" class="bg-white/90 backdrop-blur-sm p-7 md:p-10 rounded-3xl shadow-2xl text-center z-10 max-w-md w-full mx-4 border border-pink-200 transition-all duration-300" style="animation: gentlePop 0.5s ease-out;">
+        <div class="relative">
+            <div class="absolute -top-7 -left-7 text-5xl animate-bounce">💖</div>
+            <div class="absolute -bottom-5 -right-6 text-4xl animate-pulse">💕</div>
+            <h1 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-pink-600 to-rose-500 bg-clip-text text-transparent mb-2">Do You Love Me?</h1>
+        </div>
+        <p class="text-pink-500 mb-3 text-lg font-semibold">My heart belongs to you 💗</p>
+        <div class="flex flex-wrap justify-center items-center gap-8 mt-4 mb-2">
+            <button id="yes-btn" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full font-bold text-xl shadow-lg hover:shadow-pink-400/50 transition-all">
+                Yes 💖
+            </button>
+            <button id="no-btn" class="bg-gray-200 text-gray-800 px-8 py-3 rounded-full font-bold text-xl shadow-md hover:bg-gray-300 transition-all">
+                No 😢
+            </button>
+        </div>
+        <div class="mt-6 text-xs text-pink-400 select-none flex items-center justify-center gap-1">
+        </div>
+        <div class="mt-2 text-[11px] text-pink-300">(try many times... Yes becomes huge!)</div>
+    </div>
+
+    <!-- Success Celebration Modal (when Yes is finally clicked with love) -->
+    <div id="success-message" class="hidden fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-md z-50 transition-all duration-300">
+        <div class="text-center p-8 md:p-10 bg-white rounded-3xl shadow-2xl border-4 border-pink-400 max-w-sm mx-4 animate-bounceIn" style="animation: bounceIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);">
+            <div class="text-7xl mb-3">💞🥰💖</div>
+            <h2 class="text-3xl md:text-4xl font-bold text-pink-600 mb-3">Yayyy! I love you too bbe and you are mind pov meas❤️</h2>
+            <p class="text-pink-400 mb-5">You made my heart explode! 🌸</p>
+            <button onclick="location.reload()" class="bg-gradient-to-r from-pink-500 to-rose-500 text-white px-8 py-3 rounded-full mt-1 hover:scale-105 transition-all font-semibold shadow-lg">Restart Magic ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== CORE MECHANIC: Clicking "NO" makes "YES" button enlarge ==========
+        // Each click on "No" increases the scale of the Yes button.
+        // Yes button can also be clicked normally to show love modal, but the main trick: No -> Yes grows!
+        // Additionally, No button shows funny text changes and shakes, but does NOT grow.
+        // Yes button grows up to a maximum scale (3.5x). It also gets sweeter text as it grows.
+        
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const successModal = document.getElementById('success-message');
+        
+        // Scale tracking for YES button only (NO button does NOT grow)
+        let yesScale = 1;
+        const SCALE_INCREMENT = 0.2;
+        const MAX_SCALE = 3.6;      // big and hilarious but still clickable
+        
+        // Playful messages for NO button (changes each time you click No)
+        const noClickMessages = [
+            "Stop! 😭", "Don't say no 🥺", "Heartbreak 💔", "Think again! 🧐",
+            "Really? 😤", "I'm sad 😢", "No way?! 💕", "Make me bigger! 💗",
+            "Keep clicking? 👀", "You monster! 😈", "Yes grows! 🌱", "I won't give up 💪",
+            "Oops! YES bigger 📈", "Adorable denial 🐣", "Expanding love 💓", "Just say YES 💖",
+            "You're teasing me 😳", "YES loves you! ❤️", "Bigger and bigger! ✨"
+        ];
+        
+        // Sweet messages for YES button as it grows (inspirational)
+        const yesGrowingMessages = [
+            "Yes 💖", "Love you! 💗", "I'm growing! 🌸", "Bigger love 💕",
+            "Endless ❤️", "You're amazing ✨", "Forever 💞", "So happy 🥰",
+            "Huge love! 💘", "Giant heart 💓", "Unstoppable 💪", "Soulmate 💖",
+            "Massive YES! 🎉", "Infinite 💗", "Cosmic love 🌌", "You're the one 🌟"
+        ];
+        
+        // Create heart particles explosion at a given button position (or coordinates)
+        function burstHeartsFromElement(buttonElement, intensity = 10) {
+            const rect = buttonElement.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            for (let i = 0; i < intensity; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    const heartVariants = ['❤️', '💖', '💗', '💓', '💕', '💞', '💘', '💝', '💟'];
+                    heart.innerHTML = heartVariants[Math.floor(Math.random() * heartVariants.length)];
+                    heart.className = 'heart-particle';
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 15 + Math.random() * 45;
+                    const xOffset = Math.cos(angle) * distance;
+                    const yOffset = Math.sin(angle) * distance - 25;
+                    heart.style.left = `${centerX + xOffset}px`;
+                    heart.style.top = `${centerY + yOffset}px`;
+                    heart.style.fontSize = `${18 + Math.random() * 24}px`;
+                    heart.style.transform = `rotate(${Math.random() * 70 - 35}deg)`;
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 850);
+                }, i * 20);
+            }
+        }
+        
+        // Additional burst from a specific point (for extra drama)
+        function burstHeartsFromPoint(x, y, intensity = 6) {
+            for (let i = 0; i < intensity; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    const variants = ['❤️', '💖', '💗', '💓', '💕'];
+                    heart.innerHTML = variants[Math.floor(Math.random() * variants.length)];
+                    heart.className = 'heart-particle';
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = 10 + Math.random() * 40;
+                    const xOff = Math.cos(angle) * distance;
+                    const yOff = Math.sin(angle) * distance - 20;
+                    heart.style.left = `${x + xOff}px`;
+                    heart.style.top = `${y + yOff}px`;
+                    heart.style.fontSize = `${16 + Math.random() * 20}px`;
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 700);
+                }, i * 30);
+            }
+        }
+        
+        // Shake the NO button when clicked
+        function shakeNoButton() {
+            noBtn.classList.add('shake-no-btn');
+            setTimeout(() => {
+                noBtn.classList.remove('shake-no-btn');
+            }, 220);
+        }
+        
+        // Update YES button scale + text + styling
+        function updateYesButton(scale) {
+            yesBtn.style.transform = `scale(${scale})`;
+            // Dynamic font size for better readability when huge
+            const newFontSize = Math.min(38, 20 + (scale - 1) * 9);
+            yesBtn.style.fontSize = `${newFontSize}px`;
+            // Adjust padding proportionally
+            const paddingScale = Math.min(2.2, 1 + (scale - 1) * 0.4);
+            yesBtn.style.paddingLeft = `${22 * paddingScale}px`;
+            yesBtn.style.paddingRight = `${22 * paddingScale}px`;
+            yesBtn.style.paddingTop = `${12 * paddingScale}px`;
+            yesBtn.style.paddingBottom = `${12 * paddingScale}px`;
+            
+            // Shadow intensity grows with size
+            const shadowSize = Math.min(30, 12 + (scale - 1) * 14);
+            yesBtn.style.boxShadow = `0 ${Math.min(25, 10 + (scale-1)*12)}px ${shadowSize}px rgba(236, 72, 153, 0.4)`;
+            
+            // Add special glow when reaching high scales
+            if (scale >= MAX_SCALE - 0.4) {
+                yesBtn.classList.add('yes-max-glow');
+            } else {
+                yesBtn.classList.remove('yes-max-glow');
+            }
+            
+            // Update sweet message based on scale stage
+            let messageIndex = Math.min(Math.floor((scale - 1) * 2.5), yesGrowingMessages.length - 1);
+            if (messageIndex < 0) messageIndex = 0;
+            if (scale > 2.8) {
+                // Extra dramatic loving text
+                const epicMessages = ["I'M HUGE FOR YOU 💖", "ENDLESS LOVE 💞", "YES FOREVER 💘", "UNSTOPPABLE ❤️"];
+                yesBtn.innerText = epicMessages[Math.floor(Math.random() * epicMessages.length)];
+            } else {
+                yesBtn.innerText = yesGrowingMessages[messageIndex % yesGrowingMessages.length];
+            }
+        }
+        
+        // Function to enlarge YES button when NO is clicked
+        function enlargeYesFromNo() {
+            let newScale = yesScale + SCALE_INCREMENT;
+            if (newScale > MAX_SCALE) {
+                newScale = MAX_SCALE;
+                if (yesScale >= MAX_SCALE - 0.05) {
+                    // At max scale already — show special love message & still burst hearts
+                    yesBtn.innerText = "💗 INFINITE LOVE 💗";
+                    burstHeartsFromElement(yesBtn, 14);
+                    // Also create a rainbow effect on card
+                    const card = document.getElementById('main-card');
+                    card.style.transition = "box-shadow 0.2s";
+                    card.style.boxShadow = "0 25px 40px -12px rgba(236,72,153,0.5)";
+                    setTimeout(() => {
+                        if (card) card.style.boxShadow = "";
+                    }, 500);
+                    return;
+                }
+            }
+            yesScale = newScale;
+            updateYesButton(yesScale);
+            
+            // Burst hearts from YES button to show growth
+            burstHeartsFromElement(yesBtn, 9);
+            
+            // Extra sparkles around the card
+            const cardRect = document.getElementById('main-card').getBoundingClientRect();
+            burstHeartsFromPoint(cardRect.left + cardRect.width/2, cardRect.top + cardRect.height/2, 4);
+            
+            // Update background heart intensity based on yes scale
+            updateBackgroundHeartsIntensity();
+            
+            // Show subtle floating feedback when Yes grows big
+            if (yesScale >= 2.0 && yesScale < 2.5) {
+                showFloatingTip("💪 Yes is growing strong! 💪", "#ec489a");
+            } else if (yesScale >= 2.8) {
+                showFloatingTip("🔥 YES IS MASSIVE! Click it! 🔥", "#f97316");
+            }
+        }
+        
+        // Update background floating hearts intensity when YES gets large
+        function updateBackgroundHeartsIntensity() {
+            const hearts = document.querySelectorAll('.floating-heart');
+            if (yesScale >= 2.5) {
+                hearts.forEach(heart => {
+                    heart.style.animationDuration = `${2.2 + Math.random() * 1.5}s`;
+                    heart.style.opacity = '0.9';
+                    heart.style.fontSize = '2.1rem';
+                });
+                // add extra floating hearts for ambiance
+                const container = document.getElementById('hearts-container');
+                if (hearts.length < 38) {
+                    for (let i = 0; i < 6; i++) addRandomHeart();
+                }
+            } else if (yesScale >= 1.6) {
+                hearts.forEach(heart => {
+                    heart.style.animationDuration = `${3 + Math.random() * 1.8}s`;
+                    heart.style.opacity = '0.8';
+                });
+            } else {
+                hearts.forEach(heart => {
+                    heart.style.animationDuration = `${4.5 + Math.random() * 2}s`;
+                    heart.style.opacity = '0.65';
+                });
+            }
+        }
+        
+        function addRandomHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const symbols = ['❤️', '💖', '💗', '💓', '💕', '💞', '💘'];
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            heart.style.animationDelay = `${Math.random() * 6}s`;
+            heart.style.fontSize = `${1.2 + Math.random() * 1.6}rem`;
+            container.appendChild(heart);
+        }
+        
+        function showFloatingTip(message, color) {
+            let toast = document.createElement('div');
+            toast.innerText = message;
+            toast.style.position = 'fixed';
+            toast.style.bottom = '70px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = 'white';
+            toast.style.color = color;
+            toast.style.padding = '8px 20px';
+            toast.style.borderRadius = '40px';
+            toast.style.fontWeight = 'bold';
+            toast.style.fontSize = '14px';
+            toast.style.zIndex = '200';
+            toast.style.border = `2px solid ${color}`;
+            toast.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+            toast.style.whiteSpace = 'nowrap';
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 1700);
+        }
+        
+        // Handler for NO button: enlarges YES button, shakes itself, changes funny text
+        function onNoClick(event) {
+            event.stopPropagation();
+            
+            // Enlarge the Yes button (core mechanic)
+            enlargeYesFromNo();
+            
+            // Shake the No button
+            shakeNoButton();
+            
+            // Change No button text to random funny message
+            const randomMsg = noClickMessages[Math.floor(Math.random() * noClickMessages.length)];
+            noBtn.innerText = randomMsg;
+            
+            // Burst hearts from No button for dramatic effect (but No doesn't grow)
+            burstHeartsFromElement(noBtn, 6);
+            
+            // Additional visual "rejection" effect: brief gray flash on body
+            document.body.style.transition = "background 0.1s";
+            document.body.style.background = "radial-gradient(circle at 30% 20%, #ffdbeb, #ffb8cc)";
+            setTimeout(() => {
+                document.body.style.background = "radial-gradient(circle at 20% 30%, #ffeef4, #ffd0df)";
+            }, 180);
+            
+            // If Yes button becomes huge, we can add a laugh hint
+            if (yesScale >= MAX_SCALE - 0.3) {
+                showFloatingTip("💘 Now press YES! It loves you! 💘", "#ec489a");
+            }
+            
+            // Reset no button text after 1 sec to avoid static but keep fun (optional)
+            setTimeout(() => {
+                if (noBtn.innerText !== "No 😢" && Math.random() > 0.3) {
+                    // but better to keep dynamic? we'll reset after 1.2 secs but not always to not confuse, but nice
+                    if (noBtn.innerText !== "No 😢") {
+                        // Only if not hovered? keep experience
+                        setTimeout(() => {
+                            if (noBtn.innerText !== "No 😢") noBtn.innerText = "No 😢";
+                        }, 800);
+                    }
+                }
+            }, 1200);
+        }
+        
+        // Handler for YES button: show the love modal and burst huge celebration
+        // But we also preserve yes button's normal love confession
+        let modalActive = false;
+        function onYesClick() {
+            if (modalActive) return;
+            // Extra mega celebration: hearts all over
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = ['❤️', '💖', '💗', '💕', '💞', '💘', '💝'][Math.floor(Math.random() * 7)];
+                    h.style.position = 'fixed';
+                    h.style.left = `${Math.random() * 100}vw`;
+                    h.style.top = `${Math.random() * 100}vh`;
+                    h.style.fontSize = `${22 + Math.random() * 36}px`;
+                    h.style.pointerEvents = 'none';
+                    h.style.zIndex = '1001';
+                    h.style.animation = 'rippleHeart 0.9s forwards';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 900);
+                }, i * 20);
+            }
+            burstHeartsFromElement(yesBtn, 22);
+            // Show success modal
+            successModal.classList.remove('hidden');
+            modalActive = true;
+        }
+        
+        // Attach event listeners
+        noBtn.addEventListener('click', onNoClick);
+        yesBtn.addEventListener('click', onYesClick);
+        
+        // Generate initial background floating hearts
+        for (let i = 0; i < 32; i++) {
+            const heartDiv = document.createElement('div');
+            heartDiv.className = 'floating-heart';
+            const symbolsSet = ['❤️', '💖', '💗', '💓', '💕', '💞', '💘'];
+            heartDiv.innerHTML = symbolsSet[Math.floor(Math.random() * symbolsSet.length)];
+            heartDiv.style.left = `${Math.random() * 100}vw`;
+            heartDiv.style.top = `${Math.random() * 100}vh`;
+            heartDiv.style.animationDelay = `${Math.random() * 7}s`;
+            heartDiv.style.animationDuration = `${3.5 + Math.random() * 4}s`;
+            heartDiv.style.fontSize = `${1.2 + Math.random() * 1.8}rem`;
+            document.getElementById('hearts-container').appendChild(heartDiv);
+        }
+        
+        // Initialize yes button style
+        yesBtn.style.transform = 'scale(1)';
+        yesBtn.innerText = "Yes 💖";
+        updateYesButton(1);
+        
+        // Preload no button default text
+        noBtn.innerText = "No 😢";
+        
+        // Fun instruction floating banner
+        setTimeout(() => {
+            const instruction = document.createElement('div');
+            instruction.innerText = "💡 Click NO → YES grows bigger! 💡";
+            instruction.style.position = 'fixed';
+            instruction.style.bottom = '20px';
+            instruction.style.left = '50%';
+            instruction.style.transform = 'translateX(-50%)';
+            instruction.style.backgroundColor = 'rgba(255,255,240,0.95)';
+            instruction.style.padding = '6px 18px';
+            instruction.style.borderRadius = '40px';
+            instruction.style.fontSize = '13px';
+            instruction.style.fontWeight = '600';
+            instruction.style.color = '#db2777';
+            instruction.style.zIndex = '100';
+            instruction.style.backdropFilter = 'blur(8px)';
+            instruction.style.border = '1px solid #fbcfe8';
+            instruction.style.whiteSpace = 'nowrap';
+            document.body.appendChild(instruction);
+            setTimeout(() => instruction.remove(), 4500);
+        }, 600);
+        
+        // Additional fun: when hovering NO, show a little hint
+        noBtn.addEventListener('mouseenter', () => {
+            if (noBtn.innerText === "No 😢") {
+                const hint = document.createElement('div');
+                hint.innerText = "👉 Click me to grow YES! 👈";
+                hint.style.position = 'absolute';
+                hint.style.top = '-30px';
+                hint.style.left = '50%';
+                hint.style.transform = 'translateX(-50%)';
+                hint.style.backgroundColor = '#333';
+                hint.style.color = 'white';
+                hint.style.fontSize = '10px';
+                hint.style.padding = '2px 8px';
+                hint.style.borderRadius = '20px';
+                hint.style.whiteSpace = 'nowrap';
+                hint.style.pointerEvents = 'none';
+                hint.style.zIndex = '200';
+                noBtn.style.position = 'relative';
+                noBtn.appendChild(hint);
+                setTimeout(() => { if(hint && hint.remove) hint.remove(); }, 1200);
+            }
+        });
+    </script>
+</body>
+</html>
